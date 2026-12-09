@@ -1,4 +1,4 @@
-export function arrSort(arr: number[], direction: string = "ascending"): number[]|string{
+export function arrSort(arr: number[], direction: string = "ascending"): number[]{
     let copyArray = Array.from(arr)
 
     if (copyArray.length === 0) {
@@ -6,15 +6,14 @@ export function arrSort(arr: number[], direction: string = "ascending"): number[
     }
     for (let i = 0; i < copyArray.length - 1; i++) {
         for (let j = 0; j < copyArray.length - i - 1; j++) {
-
             if (direction === "descending") {
-                if (copyArray[j] <= copyArray[j + 1]) {
+                if (copyArray[j] < copyArray[j + 1]) {
                     let jstore = copyArray[j];
                     copyArray[j] = copyArray[j + 1];
                     copyArray[j + 1] = jstore;
                 }
             } else {
-                if (copyArray[j] >= copyArray[j + 1]) {
+                if (copyArray[j] > copyArray[j + 1]) {
                     let jstore = copyArray[j];
                     copyArray[j] = copyArray[j + 1];
                     copyArray[j + 1] = jstore;
