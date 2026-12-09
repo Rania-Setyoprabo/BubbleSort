@@ -1,12 +1,11 @@
-export function arrSort(arr: number[], direction: string = "ascending"): number[] | string{
+export function arrSort(arr: number[], direction: string = "ascending"): number[]|string{
     let copyArray = Array.from(arr)
-    const n = copyArray.length;
 
-    if (n === 0) {
+    if (copyArray.length === 0) {
         return []
     }
-    for (let i = 0; i < n - 1; i++) {
-        for (let j = 0; j < n - i - 1; j++) {
+    for (let i = 0; i < copyArray.length - 1; i++) {
+        for (let j = 0; j < copyArray.length - i - 1; j++) {
 
             if (direction === "descending") {
                 if (copyArray[j] <= copyArray[j + 1]) {
